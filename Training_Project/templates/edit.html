@@ -1,0 +1,130 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Edit Bookmark</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      body {
+        min-height: 100vh;
+        background: #f0f2f5;
+        font-family:
+          "DM Sans",
+          -apple-system,
+          sans-serif;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .card {
+        background: #fff;
+        padding: 32px;
+        border-radius: 16px;
+        width: 100%;
+        max-width: 460px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.1);
+      }
+
+      h2 {
+        margin-bottom: 22px;
+        font-size: 1.2rem;
+        font-weight: 700;
+      }
+
+      label {
+        font-size: 0.8rem;
+        font-weight: 600;
+        color: #475569;
+        display: block;
+        margin-bottom: 4px;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      input,
+      textarea {
+        width: 100%;
+        padding: 12px 14px;
+        border: 1.5px solid #e4e8ef;
+        border-radius: 9px;
+        margin-bottom: 14px;
+        font-family: inherit;
+        font-size: 0.9rem;
+      }
+
+      input:focus,
+      textarea:focus {
+        border-color: #2563eb;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      textarea {
+        min-height: 90px;
+        resize: vertical;
+      }
+
+      .actions {
+        display: flex;
+        justify-content: space-between;
+        margin-top: 8px;
+      }
+
+      .btn {
+        padding: 10px 18px;
+        border-radius: 8px;
+        font-size: 0.85rem;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        border: none;
+        cursor: pointer;
+      }
+
+      .btn-save {
+        background: #2563eb;
+        color: #fff;
+      }
+      .btn-save:hover {
+        background: #1d4fd8;
+      }
+
+      .btn-back {
+        background: #f1f5f9;
+        color: #64748b;
+      }
+      .btn-back:hover {
+        background: #e2e8f0;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h2>Edit Bookmark</h2>
+
+      <form method="POST">
+        <label>Title</label>
+        <input type="text" name="title" value="{{ bookmark.title }}" required />
+
+        <label>URL</label>
+        <input type="url" name="url" value="{{ bookmark.url }}" required />
+
+        <label>Notes</label>
+        <textarea name="notes">{{ bookmark.notes }}</textarea>
+
+        <div class="actions">
+          <a href="{{ url_for('dashboard') }}" class="btn btn-back">Cancel</a>
+          <button type="submit" class="btn btn-save">Update</button>
+        </div>
+      </form>
+    </div>
+  </body>
+</html>

@@ -1,0 +1,148 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Create Account</title>
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        background-color: #f0f2f5;
+        font-family: -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+        color: #333;
+      }
+
+      .card {
+        width: 100%;
+        max-width: 380px;
+        padding: 0 16px;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        gap: 14px;
+      }
+
+      h1 {
+        font-size: 1.6rem;
+        font-weight: 600;
+        color: #222;
+        margin-bottom: 6px;
+        letter-spacing: -0.3px;
+      }
+
+      input {
+        width: 100%;
+        padding: 16px 18px;
+        border: 1.5px solid #dde1e7;
+        border-radius: 10px;
+        font-size: 0.95rem;
+        background: #fff;
+        color: #333;
+        outline: none;
+        transition:
+          border-color 0.2s,
+          box-shadow 0.2s;
+      }
+
+      input:focus {
+        border-color: #2563eb;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.12);
+      }
+
+      button {
+        width: 100%;
+        padding: 16px;
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-size: 0.97rem;
+        font-weight: 500;
+        cursor: pointer;
+        transition:
+          background 0.2s,
+          transform 0.1s;
+      }
+
+      button:hover {
+        background: #1d4fd8;
+      }
+      button:active {
+        transform: scale(0.99);
+      }
+
+      .footer-text {
+        font-size: 0.88rem;
+        color: #666;
+      }
+
+      .footer-text a {
+        color: #2563eb;
+        text-decoration: none;
+      }
+
+      .footer-text a:hover {
+        text-decoration: underline;
+      }
+
+      .copyright {
+        margin-top: 24px;
+        font-size: 0.82rem;
+        color: #aab0bb;
+      }
+
+      .flash {
+        background: #ffe5e5;
+        color: #b00020;
+        padding: 10px;
+        border-radius: 8px;
+        width: 100%;
+        text-align: center;
+        font-size: 0.9rem;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <h1>Create Account</h1>
+
+      <form
+        method="POST"
+        action="{{ url_for('register') }}"
+        style="width: 100%; display: flex; flex-direction: column; gap: 14px"
+      >
+        <input type="text" name="username" placeholder="Full name" required />
+        <input type="email" name="email" placeholder="Email address" required />
+        <input
+          type="password"
+          name="password"
+          placeholder="Password"
+          required
+        />
+
+        <button type="submit">Register</button>
+      </form>
+
+      <p class="footer-text">
+        Already have an account?
+        <a href="{{ url_for('login') }}">Sign in</a>
+      </p>
+    </div>
+
+    <p class="copyright">© 2026</p>
+  </body>
+</html>

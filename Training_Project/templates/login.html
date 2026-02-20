@@ -1,0 +1,185 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Login</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;600;700;800&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      /* KEEP ALL YOUR STYLES SAME */
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+      body {
+        font-family: "Poppins", sans-serif;
+        min-height: 100vh;
+        background: #f3f4f6;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 20px;
+      }
+
+      .card {
+        display: flex;
+        width: 100%;
+        max-width: 860px;
+        min-height: 520px;
+        border-radius: 20px;
+        overflow: hidden;
+        box-shadow: 0 24px 60px rgba(0, 0, 0, 0.13);
+      }
+      .left {
+        flex: 0 0 48%;
+        background: linear-gradient(
+          160deg,
+          #f5c07a 0%,
+          #c97dd6 40%,
+          #6c3de8 75%,
+          #5b2fd4 100%
+        );
+        padding: 32px;
+        display: flex;
+        flex-direction: column;
+        justify-content: space-between;
+        position: relative;
+        color: #fff;
+      }
+      .welcome-text {
+        font-size: 3rem;
+        font-weight: 800;
+        line-height: 1.1;
+      }
+
+      .right {
+        flex: 1;
+        background: #fff;
+        padding: 52px 48px;
+        display: flex;
+        flex-direction: column;
+        justify-content: center;
+      }
+      .right h2 {
+        font-size: 2rem;
+        font-weight: 700;
+        margin-bottom: 8px;
+      }
+      .subtitle {
+        font-size: 0.875rem;
+        color: #9ca3af;
+        margin-bottom: 28px;
+      }
+
+      .field {
+        margin-bottom: 18px;
+      }
+      label {
+        display: block;
+        font-size: 0.82rem;
+        margin-bottom: 6px;
+        color: #6b7280;
+      }
+
+      input {
+        width: 100%;
+        padding: 14px 18px;
+        border: 1.5px solid #e5e7eb;
+        border-radius: 10px;
+        font-size: 0.9rem;
+      }
+      input:focus {
+        border-color: #7c3aed;
+        box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.1);
+        outline: none;
+      }
+
+      .login-btn {
+        width: 100%;
+        padding: 15px;
+        background: #7c3aed;
+        color: #fff;
+        border: none;
+        border-radius: 10px;
+        font-weight: 600;
+        cursor: pointer;
+        margin-top: 10px;
+      }
+      .login-btn:hover {
+        background: #6d28d9;
+      }
+
+      .signup-text {
+        margin-top: 20px;
+        font-size: 0.875rem;
+        color: #9ca3af;
+      }
+      .signup-text a {
+        color: #7c3aed;
+        font-weight: 600;
+        text-decoration: none;
+      }
+
+      .flash {
+        background: #ffe5e5;
+        color: #b00020;
+        padding: 10px;
+        border-radius: 8px;
+        margin-bottom: 15px;
+        text-align: center;
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="card">
+      <div class="left">
+        <br></br>
+        <div class="welcome-text">  Welcome !!<br /></div>
+        <p>Welcome to your Personal Bookmark Web Application</p>
+      </div>
+
+      <div class="right">
+        <h2>Login</h2>
+        <p class="subtitle">Welcome Please login to your account.</p>
+
+        <form method="POST" action="{{ url_for('login') }}">
+          <div class="field">
+            <label>Email</label>
+            <input
+              type="email"
+              name="email"
+              placeholder="username@gmail.com"
+              required
+            />
+          </div>
+
+          <div class="field">
+            <label>Password</label>
+            <input
+              type="password"
+              name="password"
+              placeholder="••••••••"
+              required
+            />
+          </div>
+
+          <button class="login-btn" type="submit">Login</button>
+        </form>
+
+        <p class="signup-text">
+          New User?
+          <a href="{{ url_for('register') }}">Signup</a>
+        </p>
+      </div>
+    </div>
+  </body>
+</html>

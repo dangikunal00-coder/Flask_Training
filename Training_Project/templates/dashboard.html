@@ -1,0 +1,375 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Bookmarks</title>
+
+    <link
+      href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&display=swap"
+      rel="stylesheet"
+    />
+
+    <style>
+      *,
+      *::before,
+      *::after {
+        box-sizing: border-box;
+        margin: 0;
+        padding: 0;
+      }
+
+      body {
+        min-height: 100vh;
+        background: #f0f2f5;
+        font-family:
+          "DM Sans",
+          -apple-system,
+          sans-serif;
+        color: #1a1a2e;
+      }
+
+      header {
+        background: #fff;
+        border-bottom: 1.5px solid #e4e8ef;
+        padding: 0px 40px;
+        height: 100px;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        position: relative;
+        box-shadow: 0 1px 4px rgba(0, 0, 0, 0.06);
+      }
+      header h1 {
+        font-size: 2rem;
+        font-weight: 700;
+      }
+      header h1 span {
+        color: #2563eb;
+      }
+      .logout-btn {
+        position: absolute;
+        right: 40px;
+        padding: 8px 20px;
+        background: transparent;
+        border: 1.5px solid #e4e8ef;
+        border-radius: 8px;
+        font-size: 0.875rem;
+        font-weight: 500;
+        color: #e11d48;
+        text-decoration: none;
+      }
+      .logout-btn:hover {
+        background: #fff1f2;
+        border-color: #e11d48;
+      }
+
+      main {
+        max-width: 780px;
+        margin: 40px auto;
+        padding: 0 20px;
+      }
+      .section-header {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        margin-bottom: 20px;
+      }
+      .section-header h2 {
+        font-size: 1.1rem;
+        font-weight: 700;
+      }
+
+      .add-btn {
+        padding: 9px 18px;
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 9px;
+        font-size: 0.875rem;
+        font-weight: 600;
+        text-decoration: none;
+      }
+      .add-btn:hover {
+        background: #1d4fd8;
+      }
+
+      .bookmark-list {
+        display: flex;
+        flex-direction: column;
+        gap: 12px;
+      }
+
+      .bookmark-card {
+        background: #fff;
+        border: 1.5px solid #e4e8ef;
+        border-radius: 12px;
+        padding: 16px 20px;
+        display: flex;
+        gap: 14px;
+      }
+      .favicon {
+        width: 38px;
+        height: 38px;
+        border-radius: 10px;
+        background: #eff6ff;
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        font-weight: 700;
+        color: #2563eb;
+      }
+
+      .bookmark-info {
+        flex: 1;
+      }
+      .bookmark-title {
+        font-size: 0.95rem;
+        font-weight: 600;
+        margin-bottom: 3px;
+      }
+      .bookmark-url {
+        font-size: 0.82rem;
+        color: #2563eb;
+        text-decoration: none;
+      }
+      .bookmark-url:hover {
+        text-decoration: underline;
+      }
+
+      .bookmark-note {
+        margin-top: 6px;
+        font-size: 0.82rem;
+        color: #64748b;
+        background: #f8fafc;
+        border-left: 3px solid #bfdbfe;
+        padding: 5px 10px;
+        border-radius: 0 6px 6px 0;
+      }
+
+      .bookmark-actions {
+        display: flex;
+        flex-direction: column;
+        gap: 7px;
+      }
+      .btn-edit,
+      .btn-delete {
+        padding: 7px 16px;
+        border-radius: 7px;
+        font-size: 0.8rem;
+        font-weight: 600;
+        text-decoration: none;
+        text-align: center;
+        border: 1.5px solid;
+        cursor: pointer;
+      }
+      .btn-edit {
+        background: #eff6ff;
+        color: #2563eb;
+        border-color: #bfdbfe;
+      }
+      .btn-edit:hover {
+        background: #2563eb;
+        color: #fff;
+      }
+      .btn-delete {
+        background: #fff1f2;
+        color: #e11d48;
+        border-color: #fecdd3;
+      }
+      .btn-delete:hover {
+        background: #e11d48;
+        color: #fff;
+      }
+
+      .empty-state {
+        text-align: center;
+        padding: 60px 20px;
+        color: #94a3b8;
+      }
+
+      /* MODAL STYLES */
+      .modal-overlay {
+        display: none;
+        position: fixed;
+        inset: 0;
+        background: rgba(15, 23, 42, 0.45);
+        z-index: 100;
+        align-items: center;
+        justify-content: center;
+      }
+
+      .modal-overlay.show {
+        display: flex;
+      }
+
+      .modal-box {
+        background: #fff;
+        border-radius: 16px;
+        padding: 28px 32px;
+        width: 100%;
+        max-width: 440px;
+        box-shadow: 0 20px 60px rgba(0, 0, 0, 0.18);
+      }
+
+      .modal-box h3 {
+        font-size: 1.1rem;
+        font-weight: 700;
+        margin-bottom: 18px;
+      }
+
+      .modal-box label {
+        display: block;
+        font-size: 0.78rem;
+        font-weight: 600;
+        margin-bottom: 4px;
+        color: #475569;
+        text-transform: uppercase;
+        letter-spacing: 0.4px;
+      }
+
+      .modal-box input,
+      .modal-box textarea {
+        width: 100%;
+        padding: 11px 14px;
+        border: 1.5px solid #e4e8ef;
+        border-radius: 9px;
+        margin-bottom: 14px;
+        font-family: inherit;
+      }
+
+      .modal-box input:focus,
+      .modal-box textarea:focus {
+        border-color: #2563eb;
+        outline: none;
+        box-shadow: 0 0 0 3px rgba(37, 99, 235, 0.1);
+      }
+
+      .modal-actions {
+        display: flex;
+        justify-content: flex-end;
+        gap: 10px;
+      }
+
+      .btn-cancel {
+        padding: 9px 18px;
+        background: #f1f5f9;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+
+      .btn-save {
+        padding: 9px 22px;
+        background: #2563eb;
+        color: #fff;
+        border: none;
+        border-radius: 8px;
+        font-weight: 600;
+        cursor: pointer;
+      }
+      .btn-save:hover {
+        background: #1d4fd8;
+      }
+    </style>
+  </head>
+
+  <body>
+    <header>
+      <h1>Welcome, <span>{{ session.username }}</span></h1>
+      <a href="{{ url_for('login') }}" class="logout-btn">Logout</a>
+    </header>
+
+    <main>
+      <div class="section-header">
+        <h2>YOUR BOOKMARKS</h2>
+        <a href="{{ url_for('add_bookmark') }}" class="add-btn"
+          >+ Add New Bookmark</a
+        >
+      </div>
+
+      <div class="bookmark-list">
+        {% if bookmarks %} {% for b in bookmarks %}
+        <div class="bookmark-card">
+          <div class="favicon">{{ b.title[0]|upper }}</div>
+
+          <div class="bookmark-info">
+            <div class="bookmark-title">{{ b.title }}</div>
+            <a class="bookmark-url" href="{{ b.url }}" target="_blank"
+              >{{ b.url }}</a
+            >
+            {% if b.notes %}
+            <div class="bookmark-note">{{ b.notes }}</div>
+            {% endif %}
+          </div>
+
+          <div class="bookmark-actions">
+            <button
+              class="btn-edit"
+              onclick="openEditModal('{{b.id}}','{{b.title}}','{{b.url}}','{{b.notes}}')"
+            >
+              Edit
+            </button>
+            <a
+              href="{{ url_for('delete_bookmark', id=b.id) }}"
+              class="btn-delete"
+              >Delete</a
+            >
+          </div>
+        </div>
+        {% endfor %} {% else %}
+        <div class="empty-state">
+          <p>No bookmarks yet. Add your first one!</p>
+        </div>
+        {% endif %}
+      </div>
+    </main>
+
+    <div id="editModal" class="modal-overlay">
+      <div class="modal-box">
+        <h3>Edit Bookmark</h3>
+
+        <form id="editForm" method="POST">
+          <label>Title</label>
+          <input type="text" name="title" id="editTitle" required />
+
+          <label>URL</label>
+          <input type="url" name="url" id="editUrl" required />
+
+          <label>Notes</label>
+          <textarea name="notes" id="editNotes"></textarea>
+
+          <div class="modal-actions">
+            <button type="button" class="btn-cancel" onclick="closeModal()">
+              Cancel
+            </button>
+            <button type="submit" class="btn-save">Update</button>
+          </div>
+        </form>
+      </div>
+    </div>
+
+    <script>
+      function openEditModal(id, title, url, notes) {
+        document.getElementById("editModal").classList.add("show");
+        document.getElementById("editTitle").value = title;
+        document.getElementById("editUrl").value = url;
+        document.getElementById("editNotes").value = notes || "";
+        document.getElementById("editForm").action = "/edit/" + id;
+      }
+
+      function closeModal() {
+        document.getElementById("editModal").classList.remove("show");
+      }
+
+      document
+        .getElementById("editModal")
+        .addEventListener("click", function (e) {
+          if (e.target === this) {
+            closeModal();
+          }
+        });
+    </script>
+  </body>
+</html>
